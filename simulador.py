@@ -94,7 +94,7 @@ with tab2:
         text = ruta_data['Sitio'],
         textposition = "top center",
         marker = dict(size = 10, color = ['#d62728', '#1f77b4', '#ff7f0e', '#2ca02c']),
-        line = dict(width = 3, color = '#2ca02c', shape = 'spline')
+        line = dict(width = 3, color = '#2ca02c') 
     ))
     
     fig_mapa.update_layout(
