@@ -4,7 +4,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import numpy as np
 
-# Configuración premium de la página
+# Configuración premium de la página - Versión de Alta Estabilidad
 st.set_page_config(page_title="Simulador de Inteligencia Comercial MX-KZ", layout="wide", page_icon="📈")
 
 st.title("🏛️ Plataforma de Inteligencia Financiera y Logística: México - Kazajistán")
@@ -70,46 +70,39 @@ with tab1:
                     {'range': [15, 20], 'color': "lightpink"}],
             }
         ))
-        st.plotly_chart(fig_wacc, use_container_width=True)
+        st.plotly_chart(fig_wacc, width='stretch')
 
 # =============================================================================
-# PESTAÑA 2: MAPA GEOESPACIAL INTERACTIVO (RUTA DEL CAFÉ VERDE)
+# PESTAÑA 2: COMPONENTE LOGÍSTICO COMPACTO Y ULTRAESTABLE
 # =============================================================================
 with tab2:
     st.header("Análisis de Ruta Logística: Café Verde de Veracruz a Almaty")
-    st.markdown("Demostración del Corredor Logístico Multimodal que conecta el Golfo de México con el Hub de Asia Central.")
+    st.markdown("Visualización de la cadena de suministro intercontinental y tiempos de tránsito estimados a través del Corredor Central (TITR).")
     
-    ruta_data = pd.DataFrame({
-        'Sitio': ['Puerto de Veracruz (Origen)', 'Hub de Transbordo Europa', 'Puerto de Aktau (Mar Caspio)', 'Almaty Hub (Destino)'],
-        'lat': [19.1738, 51.9244, 44.5136, 43.2389],
-        'lon': [-96.1342, 4.4777, 50.2630, 76.8897]
+    # Creamos un diagrama de flujo logístico ligero usando un gráfico de barras horizontales de progreso
+    fases_ruta = ['1. Puerto de Veracruz (Origen)', '2. Hub de Transbordo Europa', '3. Puerto de Aktau (Mar Caspio)', '4. Almaty Hub (Destino)']
+    dias_acumulados = [0, 12, 22, 28]
+    
+    df_ruta = pd.DataFrame({
+        'Hitos de la Cadena de Suministro': fases_ruta,
+        'Días de Tránsito Acumulados': dias_acumulados
     })
     
-    fig_mapa = go.Figure()
-    
-    fig_mapa.add_trace(go.Scattergeo(
-        lat = ruta_data['lat'],
-        lon = ruta_data['lon'],
-        mode = 'markers+lines+text',
-        text = ruta_data['Sitio'],
-        textposition = "top center",
-        marker = dict(size = 10, color = ['#d62728', '#1f77b4', '#ff7f0e', '#2ca02c']),
-        line = dict(width = 3, color = '#2ca02c') 
-    ))
-    
-    fig_mapa.update_layout(
-        title_text = 'Ruta Multimodal Intercontinental (Suministro Seguro)',
-        geo = dict(
-            showland = True, landcolor = "rgb(243, 243, 243)",
-            showcountries = True, countrycolor = "rgb(204, 204, 204)",
-            projection_type = 'equirectangular',
-            coastlinecolor = "rgb(255, 255, 255)"
-        ),
-        height=500
+    fig_linea_tiempo = px.bar(
+        df_ruta, 
+        x='Días de Tránsito Acumulados', 
+        y='Hitos de la Cadena de Suministro',
+        orientation='h',
+        text='Días de Tránsito Acumulados',
+        title="Línea de Tiempo del Corredor Multimodal (Meta: < 28 días)",
+        color='Días de Tránsito Acumulados',
+        color_continuous_scale=px.colors.sequential.YlGnBu
     )
+    fig_linea_tiempo.update_traces(texttemplate='%{text} días', textposition='outside')
     
-    st.plotly_chart(fig_mapa, use_container_width=True)
-    st.info("💡 **Nota de Viabilidad:** Esta ruta demuestra que, a pesar de la distancia geográfica, las aduanas automatizadas de Kazajistán y el Corredor Central (TITR) permiten colocar productos agroindustriales como el Café Verde en menos de 28 días con trazabilidad digital.")
+    st.plotly_chart(fig_linea_tiempo, width='stretch')
+    
+    st.info("💡 **Nota de Viabilidad:** Esta ruta demuestra que, a pesar de la distancia geográfica, las aduanas automatizadas de Kazajistán y el Corredor Central permiten colocar productos agroindustriales como el Café Verde de Veracruz de manera eficiente y competitiva.")
 
 # =============================================================================
 # PESTAÑA 3: MODELO PREDICTIVO BÁSICO (IED A 5 AÑOS)
@@ -135,6 +128,6 @@ with tab3:
         color_discrete_map={'Inercial (Sin CDT)': '#d62728', 'Estratégico (Con CDT)': '#2ca02c'}
     )
     
-    st.plotly_chart(fig_pred, use_container_width=True)
+    st.plotly_chart(fig_pred, width='stretch')
     
     st.success("📊 **Conclusión de Datos:** El modelo matemático estima que la firma del tratado generará un diferencial de **+$26,900 Millones de dólares adicionales** en captación de capital acumulado para 2030, posicionando a México como el socio financiero de entrada para el capital asiático central.")
